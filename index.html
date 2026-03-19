@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>출력실 현황</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-tag">PRINT STUDIO</div>
+    <h1>출력실 현황</h1>
+    <p class="subtitle">학번을 입력하면 내 출력 현황을 실시간으로 확인할 수 있어요</p>
+  </header>
+
+  <div class="search-box">
+    <span class="search-label">STUDENT ID / NAME</span>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="text" placeholder="학번 또는 이름 입력 (예: 20231593)" autocomplete="off">
+      <button class="btn" onclick="doSearch()">조회</button>
+    </div>
+    <div class="tabs" id="tabGroup">
+      <div class="tab active" data-gid="143962756" onclick="switchTab(this)">A4~A3</div>
+      <div class="tab" data-gid="0" onclick="switchTab(this)">A2~A0+</div>
+      <div class="tab" data-gid="RISO" onclick="switchTab(this)">RISO</div>
+      <div class="tab" data-gid="RISO_BOOK" onclick="switchTab(this)">RISO 예약</div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar" style="display:none">
+    <div class="status-info">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="statusText">실시간 연동 중</span>
+    </div>
+    <div>
+      <div class="refresh-counter" id="refreshCounter">다음 새로고침 30초</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <div class="stats" id="statsRow" style="display:none">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal" style="color:var(--text)">-</div>
+      <div class="stat-label">전체 신청</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statPending" style="color:var(--yellow)">-</div>
+      <div class="stat-label">처리 중</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statDone" style="color:var(--green)">-</div>
+      <div class="stat-label">출력 완료</div>
+    </div>
+  </div>
+
+  <div id="notifyBanner" style="display:none" class="notify-banner">
+    <div class="notify-text">
+      <strong>🔔 브라우저 알림 활성화됨</strong>
+      출력 완료 시 알림을 받을 수 있어요
+    </div>
+    <button class="btn btn-outline" onclick="document.getElementById('notifyBanner').style.display='none'">닫기</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="empty-state">
+      <div class="empty-icon">🖨️</div>
+      <div class="empty-text">학번 또는 이름을 입력하고<br>조회 버튼을 눌러주세요</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMsg">출력이 완료됐어요!</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
